@@ -2,7 +2,7 @@
 
 给 PI-Desktop 的 Linux 桌面 **computer use** 插件（`corripo.computer-use`）：把截屏、鼠标、键盘和窗口/会话探测做成 agent 可直接调用的工具，Wayland 与 X11 双后端，缺依赖时给出明确错误而不是静默失败。
 
-[![version](https://img.shields.io/badge/version-0.1.2-blue)](https://github.com/ProgramerLiang/pi-computer-use/tree/v0.1.2)
+[![version](https://img.shields.io/badge/version-0.1.3-blue)](https://github.com/ProgramerLiang/pi-computer-use/tree/v0.1.3)
 [![platform](https://img.shields.io/badge/platform-Linux-lightgrey)](#后端与依赖)
 [![plugin id](https://img.shields.io/badge/plugin%20id-corripo.computer--use-8A2BE2)](#安装)
 [![PI-Desktop 插件中心](https://img.shields.io/badge/plugin%20center-install-2ea44f)](https://plugins.aiuo.net/plugins/corripo.computer-use)
@@ -29,7 +29,7 @@
 **<https://plugins.aiuo.net/plugins/corripo.computer-use>**
 
 1. 打开上面的页面，或直接进 PI-Desktop 的 **Settings → Plugins** 搜索 `corripo.computer-use`。
-2. 安装当前版本 **0.1.2**。
+2. 安装当前版本 **0.1.3**。
 3. 批准 manifest 申请的权限 `agent.tool.register`（高权限，注册 agent 工具必须有它，需显式同意）。
 4. 新开一个会话，让 agent 先调一次 `cu_screen_info` 确认环境，再动鼠标键盘。
 
@@ -42,11 +42,11 @@
 ```bash
 git clone git@github.com:ProgramerLiang/pi-computer-use.git
 cd pi-computer-use
-git checkout v0.1.2        # 或用 main
+git checkout v0.1.3        # 或用 main
 node --test test/*.test.js # 48 个离线单测，不需要真实桌面
 ```
 
-> 注意：目录实参 `node --test test/` 在 Node 22 上不成立（`Cannot find module '<repo>/test'`，一条测试也不会跑），必须用上面的 glob 形式 `test/*.test.js`。
+> 注意：把目录当实参（`node --test` 直接接目录路径）在 Node 22 上不成立（`Cannot find module '<repo>/test'`，一条测试也不会跑），必须用上面的 glob 形式 `test/*.test.js`。
 
 然后在 **PI-Desktop 的 agent 会话里**（工作目录设为仓库根）依次调用插件工具：
 
@@ -58,7 +58,7 @@ node --test test/*.test.js # 48 个离线单测，不需要真实桌面
 { "tool": "PluginPack", "args": { "directory": "." } }
 ```
 
-`PluginCheck` 通过时打印 `PluginCheck passed for corripo.computer-use: N file(s) would be packaged.`（只有 `[permission.high-risk]` 警告属预期）；`PluginPack` 成功后产出 `dist/corripo.computer-use-0.1.2.piplug`，并在返回里给出字节数、文件数与 sha256。随后在 PI-Desktop 的 **Settings → Plugins** 用本地插件包入口安装该 `.piplug`，同样需要批准 `agent.tool.register`。
+`PluginCheck` 通过时打印 `PluginCheck passed for corripo.computer-use: N file(s) would be packaged.`（只有 `[permission.high-risk]` 警告属预期）；`PluginPack` 成功后产出 `dist/corripo.computer-use-0.1.3.piplug`，并在返回里给出字节数、文件数与 sha256。随后在 PI-Desktop 的 **Settings → Plugins** 用本地插件包入口安装该 `.piplug`，同样需要批准 `agent.tool.register`。
 
 > `PluginCheck` / `PluginPack` 的 `directory` 要传**相对于工作区的路径**（如 `.`），传绝对路径会被二次拼接而报 `manifest.json is missing`。
 
@@ -247,9 +247,9 @@ Wayland 高缩放下 PNG IHDR 是物理像素尺寸，不会等于逻辑请求�
 node --test test/*.test.js   # 48 个离线单测
 ```
 
-目录实参 `node --test test/` 在 Node 22 上不成立（`Cannot find module '<repo>/test'`，一条测试也不会跑），必须写成 `test/*.test.js`。
+目录实参（`node --test` 直接接目录路径）在 Node 22 上不成立（`Cannot find module '<repo>/test'`，一条测试也不会跑），必须写成 `test/*.test.js`。
 
-`package.json` 里的 `test` 脚本目前仍是旧的目录形式，暂时不要用 `npm test`，以上面的命令为准。
+`package.json` 里的 `test` 脚本已经改成 `node --test test/*.test.js`，所以 `npm test` 与上面的命令等价，二者都可以。
 
 目录：
 

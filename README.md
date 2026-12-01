@@ -43,8 +43,10 @@
 git clone git@github.com:ProgramerLiang/pi-computer-use.git
 cd pi-computer-use
 git checkout v0.1.2        # 或用 main
-node --test test/          # 48 个离线单测，不需要真实桌面
+node --test test/*.test.js # 48 个离线单测，不需要真实桌面
 ```
+
+> 注意：目录实参 `node --test test/` 在 Node 22 上不成立（`Cannot find module '<repo>/test'`，一条测试也不会跑），必须用上面的 glob 形式 `test/*.test.js`。
 
 然后在 **PI-Desktop 的 agent 会话里**（工作目录设为仓库根）依次调用插件工具：
 
@@ -242,9 +244,12 @@ Wayland 高缩放下 PNG IHDR 是物理像素尺寸，不会等于逻辑请求�
 测试全部离线，不需要真实桌面（真实命令通过注入的 `which` / `run` 替身模拟）：
 
 ```bash
-node --test test/     # 48 个离线单测
-npm test              # 等价：package.json 里就是 node --test test/
+node --test test/*.test.js   # 48 个离线单测
 ```
+
+目录实参 `node --test test/` 在 Node 22 上不成立（`Cannot find module '<repo>/test'`，一条测试也不会跑），必须写成 `test/*.test.js`。
+
+`package.json` 里的 `test` 脚本目前仍是旧的目录形式，暂时不要用 `npm test`，以上面的命令为准。
 
 目录：
 

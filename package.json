@@ -1,6 +1,6 @@
 {
   "name": "pi-computer-use",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "description": "Linux computer-use tools for PI-Desktop: screenshot, mouse, keyboard.",
   "license": "MIT",
